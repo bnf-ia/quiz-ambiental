@@ -2,1144 +2,1084 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Quiz Ambiental — Direito Ambiental</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-  :root {
-    --verde-escuro: #1B4332;
-    --verde-medio: #2D6A4F;
-    --verde-claro: #52B788;
-    --verde-fraco: #B7E4C7;
-    --bege: #F4F0E6;
-    --bege-escuro: #E0D9C5;
-    --dourado: #C8940E;
-    --dourado-claro: #F4C842;
-    --texto: #1a1a1a;
-    --branco: #FFFFFF;
-    --erro: #C0392B;
-    --erro-bg: #FDECEA;
-    --acerto-bg: #E6F9EC;
-    --acerto: #2D9248;
-  }
+:root{
+  --f: #0D1F16;        /* fundo escuro floresta */
+  --f2: #142B1F;       /* fundo cards */
+  --f3: #1C3828;       /* borda/hover sutil */
+  --v1: #22C55E;       /* verde neon principal */
+  --v2: #16A34A;       /* verde médio */
+  --v3: #4ADE80;       /* verde claro hover */
+  --am: #FACC15;       /* âmbar/dourado */
+  --am2: #FEF08A;      /* âmbar claro */
+  --tx: #E8F5EE;       /* texto principal */
+  --tx2: #9DC4AD;      /* texto secundário */
+  --tx3: #5A8A6A;      /* texto muted */
+  --er: #F87171;       /* erro */
+  --er-bg: rgba(248,113,113,0.12);
+  --ok: #4ADE80;       /* acerto */
+  --ok-bg: rgba(74,222,128,0.12);
+  --am-bg: rgba(250,204,21,0.12);
+  --r: 14px;
+  --r2: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
 
-  body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bege);
-    color: var(--texto);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+html{ font-size: 16px; }
+body{
+  font-family:'DM Sans',sans-serif;
+  background: var(--f);
+  color: var(--tx);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  /* ── Folhas ── */
-  .leaves-container {
-    position: fixed; top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none; z-index: 0; overflow: hidden;
-  }
-  .leaf {
-    position: absolute; top: -60px;
-    font-size: 1.6rem;
-    animation: fall linear infinite;
-    opacity: 0.15;
-  }
-  @keyframes fall {
-    0%   { transform: translateY(0) rotate(0deg); opacity: 0.15; }
-    100% { transform: translateY(110vh) rotate(380deg); opacity: 0; }
-  }
+/* ═══ SVG FLORESTA FUNDO ═══ */
+.bg-forest{
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none; overflow:hidden;
+}
+.bg-forest svg{ width:100%; height:100%; }
 
-  /* ── Header ── */
-  .header {
-    background: var(--verde-escuro);
-    color: var(--branco);
-    text-align: center;
-    padding: 2rem 2rem 1.6rem;
-    border-bottom: 4px solid var(--dourado);
-    position: relative; z-index: 1;
-  }
-  .header .selo {
-    display: inline-flex; align-items: center; justify-content: center;
-    border: 2px solid var(--dourado);
-    border-radius: 50%;
-    width: 72px; height: 72px;
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
-  }
-  .header h1 {
-    font-family: 'IM Fell English', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-    margin-bottom: 0.35rem;
-  }
-  .header .subtitulo {
-    font-size: 0.82rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--verde-fraco);
-    opacity: 0.85;
-    margin-bottom: 0.7rem;
-  }
-  .header .art225 {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 0.82rem;
-    color: var(--verde-fraco);
-    opacity: 0.7;
-    max-width: 560px;
-    margin: 0 auto;
-  }
+/* ═══ PARTÍCULAS ═══ */
+.particles{
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none; overflow:hidden;
+}
+.p{
+  position:absolute;
+  border-radius:50%;
+  animation: floatUp linear infinite;
+  opacity:0;
+}
+@keyframes floatUp{
+  0%  { transform:translateY(100vh) scale(0); opacity:0; }
+  10% { opacity:1; }
+  90% { opacity:0.6; }
+  100%{ transform:translateY(-10vh) scale(1); opacity:0; }
+}
 
-  /* ── Nav abas ── */
-  .nav-tabs {
-    display: flex;
-    background: var(--verde-escuro);
-    border-top: 1px solid rgba(255,255,255,0.08);
-    position: relative; z-index: 1;
-  }
-  .nav-tab {
-    flex: 1;
-    padding: 0.85rem 1rem;
-    text-align: center;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-    user-select: none;
-  }
-  .nav-tab.ativa {
-    color: var(--dourado-claro);
-    border-bottom-color: var(--dourado);
-  }
-  .nav-tab:hover:not(.ativa) { color: rgba(255,255,255,0.8); }
+/* ═══ APP SHELL ═══ */
+.app{
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
 
-  /* ── Layout principal ── */
-  .main {
-    position: relative; z-index: 1;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 2.5rem 2rem 5rem;
-  }
+/* ═══ HEADER ═══ */
+.header{
+  padding: 1.5rem 1.5rem 0;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap: wrap; gap: 0.75rem;
+}
+.header-brand{
+  display:flex; align-items:center; gap: 0.85rem;
+}
+.brand-icon{
+  width:48px; height:48px; border-radius:12px;
+  background: linear-gradient(135deg, var(--v2), var(--v1));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem;
+  box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+  flex-shrink:0;
+}
+.brand-text h1{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem; font-weight:900;
+  color: var(--tx); line-height:1.1;
+  letter-spacing:0.01em;
+}
+.brand-text p{
+  font-size:0.72rem; color: var(--tx3);
+  text-transform:uppercase; letter-spacing:0.1em;
+  margin-top:2px;
+}
 
-  /* ── Telas ── */
-  .tela { display: none; }
-  .tela.ativa { display: block; }
+/* ═══ NAV ═══ */
+.nav{
+  display:flex; gap:0.4rem;
+  background: var(--f2);
+  border: 1px solid var(--f3);
+  border-radius: 99px;
+  padding: 4px;
+}
+.nav-btn{
+  padding: 0.5rem 1.1rem;
+  border-radius: 99px;
+  border:none; background:transparent;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem; font-weight:600;
+  color: var(--tx3); cursor:pointer;
+  transition: all 0.2s;
+  white-space:nowrap;
+}
+.nav-btn.ativa{
+  background: var(--v2);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(34,197,94,0.3);
+}
 
-  /* ── Card base ── */
-  .card {
-    background: var(--branco);
-    border: 1px solid var(--bege-escuro);
-    border-radius: 6px;
-    box-shadow: 0 3px 20px rgba(27,67,50,0.08);
-    overflow: hidden;
-  }
-  .card-top-bar { height: 5px; background: var(--verde-medio); }
-  .card-top-bar.dourado { background: linear-gradient(90deg, var(--dourado), var(--dourado-claro)); }
-  .card-body { padding: 2.5rem 2.8rem; }
+/* ═══ MAIN ═══ */
+.main{
+  flex:1;
+  padding: 1.5rem;
+  max-width: 900px;
+  width:100%; margin:0 auto;
+}
 
-  @media (max-width: 600px) {
-    .card-body { padding: 1.6rem 1.4rem; }
-    .main { padding: 1.5rem 1rem 4rem; }
-  }
+/* ═══ TELAS ═══ */
+.tela{ display:none; }
+.tela.ativa{ display:block; }
 
-  /* ── Tela: Boas-vindas ── */
-  .intro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
-  }
-  @media (max-width: 640px) {
-    .intro-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  }
-  .intro-titulo {
-    font-family: 'IM Fell English', serif;
-    font-size: 2rem;
-    color: var(--verde-escuro);
-    margin-bottom: 0.6rem;
-    line-height: 1.2;
-  }
-  .intro-desc {
-    font-size: 1rem;
-    color: #555;
-    line-height: 1.65;
-    margin-bottom: 1.4rem;
-  }
-  .regra-lista { list-style: none; }
-  .regra-lista li {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding: 0.6rem 0;
-    font-size: 0.95rem;
-    color: #333;
-    border-bottom: 1px dashed var(--bege-escuro);
-  }
-  .regra-lista li:last-child { border-bottom: none; }
-  .regra-lista .ri { font-size: 1.2rem; }
+/* ═══ TELA INTRO ═══ */
+.intro-hero{
+  text-align:center;
+  padding: 2.5rem 1rem 2rem;
+  position:relative;
+}
+.intro-hero .art-badge{
+  display:inline-block;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--v3);
+  border-radius:99px;
+  font-size:0.75rem; font-weight:600;
+  color: var(--v3);
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:1.2rem;
+}
+.intro-hero h2{
+  font-family:'Playfair Display',serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight:900; line-height:1.1;
+  color: var(--tx); margin-bottom:0.8rem;
+}
+.intro-hero h2 em{
+  font-style:italic; color: var(--v1);
+}
+.intro-hero .citacao{
+  font-size:0.85rem; color: var(--tx3);
+  font-style:italic; max-width:480px;
+  margin:0 auto 2.5rem;
+  line-height:1.6;
+}
 
-  /* ── Formulário identificação ── */
-  .form-section { margin-top: 0; }
-  .form-section h3 {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.15rem;
-    color: var(--verde-escuro);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--bege-escuro);
-  }
-  .form-group { margin-bottom: 1rem; }
-  .form-group label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--verde-medio);
-    margin-bottom: 0.4rem;
-  }
-  .form-group input,
-  .form-group select {
-    width: 100%;
-    padding: 0.85rem 1rem;
-    border: 1.5px solid var(--bege-escuro);
-    border-radius: 4px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    background: #FAFAF7;
-    color: var(--texto);
-    transition: border-color 0.2s;
-    -webkit-appearance: none;
-  }
-  .form-group input:focus,
-  .form-group select:focus {
-    outline: none;
-    border-color: var(--verde-claro);
-    background: var(--branco);
-  }
-  .form-group input.erro-input { border-color: var(--erro); }
-  .form-erro {
-    font-size: 0.8rem;
-    color: var(--erro);
-    margin-top: 0.3rem;
-    display: none;
-  }
-  .form-erro.visivel { display: block; }
-  .select-wrap { position: relative; }
-  .select-wrap::after {
-    content: '▾';
-    position: absolute; right: 1rem; top: 50%;
-    transform: translateY(-50%);
-    color: var(--verde-medio);
-    pointer-events: none;
-  }
+/* Grid regras + form */
+.intro-body{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:1.25rem;
+  align-items:start;
+}
+@media(max-width:620px){ .intro-body{ grid-template-columns:1fr; } }
 
-  /* ── Botões ── */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-    padding: 0.85rem 2.4rem;
-    border: none; border-radius: 4px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem; font-weight: 700;
-    cursor: pointer;
-    transition: background 0.18s, transform 0.1s, box-shadow 0.2s;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primario {
-    background: var(--verde-medio);
-    color: var(--branco);
-    box-shadow: 0 2px 8px rgba(45,106,79,0.25);
-  }
-  .btn-primario:hover { background: var(--verde-escuro); box-shadow: 0 4px 14px rgba(27,67,50,0.3); }
-  .btn-secundario {
-    background: transparent;
-    color: var(--verde-medio);
-    border: 2px solid var(--verde-medio);
-  }
-  .btn-secundario:hover { background: var(--verde-fraco); }
-  .btn-full { width: 100%; }
-  .btn-lg { padding: 1.05rem 2.4rem; font-size: 1rem; }
+.regras-card, .form-card{
+  background: var(--f2);
+  border: 1px solid var(--f3);
+  border-radius: var(--r);
+  padding: 1.6rem;
+}
 
-  /* ── Questão ── */
-  .questao-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 1.5rem;
-  }
-  .numero-questao {
-    font-family: 'IM Fell English', serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--verde-medio);
-    border: 1px solid var(--verde-fraco);
-    padding: 0.3rem 0.8rem;
-    border-radius: 3px;
-  }
-  .cronometro-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .cronometro-svg { width: 60px; height: 60px; }
-  .crono-bg { fill: none; stroke: var(--bege-escuro); stroke-width: 4; }
-  .crono-arco {
-    fill: none; stroke: var(--verde-claro); stroke-width: 4;
-    stroke-linecap: round;
-    transform: rotate(-90deg); transform-origin: 50% 50%;
-    transition: stroke-dashoffset 0.9s linear, stroke 0.3s;
-  }
-  .crono-arco.urgente { stroke: var(--erro); }
-  .crono-numero {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.15rem; fill: var(--verde-escuro);
-    text-anchor: middle; dominant-baseline: central;
-    transition: fill 0.3s;
-  }
-  .crono-numero.urgente { fill: var(--erro); }
-  .crono-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: #999; }
+.card-label{
+  font-size:0.7rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.12em;
+  color: var(--v1); margin-bottom:1rem;
+  display:flex; align-items:center; gap:0.4rem;
+}
+.card-label::before{ content:''; display:block; width:16px; height:2px; background:var(--v1); border-radius:1px; }
 
-  .progresso-wrap { margin-bottom: 1.5rem; }
-  .progresso-bg {
-    width: 100%; height: 6px;
-    background: var(--bege-escuro); border-radius: 99px; overflow: hidden;
-  }
-  .progresso-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--verde-claro), var(--verde-medio));
-    border-radius: 99px; transition: width 0.4s ease;
-  }
-  .progresso-texto { font-size: 0.78rem; color: #999; text-align: right; margin-top: 0.4rem; }
+.regras-lista{ list-style:none; display:flex; flex-direction:column; gap:0; }
+.regra-item{
+  display:flex; align-items:center; gap:0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--f3);
+  font-size:0.95rem; color: var(--tx2);
+}
+.regra-item:last-child{ border-bottom:none; }
+.regra-icon{
+  width:36px; height:36px; border-radius:10px;
+  background: rgba(34,197,94,0.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
 
-  .pergunta-texto {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.4rem;
-    color: var(--verde-escuro);
-    line-height: 1.45;
-    margin-bottom: 1.8rem;
-  }
+/* Form */
+.form-group{ margin-bottom:1rem; }
+.form-group:last-of-type{ margin-bottom:1.4rem; }
+.form-label{
+  display:block; font-size:0.75rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.1em;
+  color: var(--tx3); margin-bottom:0.45rem;
+}
+.form-input, .form-select{
+  width:100%;
+  padding: 0.9rem 1rem;
+  background: var(--f);
+  border: 1.5px solid var(--f3);
+  border-radius: var(--r2);
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem; color: var(--tx);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.form-input::placeholder{ color: var(--tx3); }
+.form-input:focus, .form-select:focus{
+  outline:none;
+  border-color: var(--v1);
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.form-input.err{ border-color: var(--er); }
+.form-select-wrap{ position:relative; }
+.form-select-wrap::after{
+  content:'▾'; position:absolute; right:1rem; top:50%;
+  transform:translateY(-50%); color:var(--tx3); pointer-events:none;
+}
+.form-err{
+  font-size:0.78rem; color:var(--er);
+  margin-top:0.3rem; display:none;
+}
+.form-err.vis{ display:block; }
 
-  /* ── Grid de alternativas (2x2 em tablet) ── */
-  .alternativas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
-  }
-  @media (max-width: 560px) {
-    .alternativas { grid-template-columns: 1fr; }
-  }
-  .alternativa {
-    display: flex; align-items: flex-start; gap: 0.85rem;
-    padding: 1rem 1.1rem;
-    border: 1.5px solid var(--bege-escuro);
-    border-radius: 5px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, transform 0.1s;
-    background: #FAFAF7;
-    font-size: 0.97rem; color: #2a2a2a; line-height: 1.45;
-    user-select: none; text-align: left;
-    min-height: 70px;
-  }
-  .alternativa:hover:not(:disabled) {
-    border-color: var(--verde-claro);
-    background: #f2faf6;
-    transform: translateY(-1px);
-    box-shadow: 0 3px 10px rgba(82,183,136,0.15);
-  }
-  .alternativa .letra {
-    min-width: 30px; height: 30px;
-    border-radius: 50%;
-    background: var(--verde-escuro); color: var(--branco);
-    font-weight: 700; font-size: 0.82rem;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.2s;
-  }
-  .alternativa.correta { border-color: var(--acerto); background: var(--acerto-bg); }
-  .alternativa.correta .letra { background: var(--acerto); }
-  .alternativa.errada { border-color: var(--erro); background: var(--erro-bg); }
-  .alternativa.errada .letra { background: var(--erro); }
-  .alternativa.bloqueada { cursor: default; pointer-events: none; }
+/* ═══ BOTÕES ═══ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:0.45rem;
+  border:none; border-radius: var(--r2);
+  font-family:'DM Sans',sans-serif; font-weight:700;
+  cursor:pointer; transition: all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+  letter-spacing:0.03em;
+  white-space:nowrap;
+}
+.btn:active{ transform:scale(0.96); }
+.btn-verde{
+  background: linear-gradient(135deg, var(--v2), var(--v1));
+  color:#fff; padding:1rem 2rem; font-size:1rem;
+  box-shadow: 0 4px 20px rgba(34,197,94,0.35);
+}
+.btn-verde:hover{ box-shadow: 0 6px 28px rgba(34,197,94,0.5); filter:brightness(1.05); }
+.btn-full{ width:100%; }
+.btn-outline{
+  background:transparent; border: 1.5px solid var(--f3);
+  color: var(--tx2); padding:0.85rem 1.6rem; font-size:0.9rem;
+}
+.btn-outline:hover{ border-color:var(--v1); color:var(--v1); }
+.btn-lg{ padding:1.1rem 2.2rem; font-size:1.05rem; border-radius:var(--r); }
 
-  /* ── Feedback ── */
-  .feedback {
-    margin-top: 1.4rem;
-    padding: 1rem 1.2rem;
-    border-radius: 5px;
-    font-size: 0.95rem; line-height: 1.55;
-    display: none;
-  }
-  .feedback.correta { background: var(--acerto-bg); border-left: 4px solid var(--acerto); color: #1A5C2E; display: block; }
-  .feedback.errada  { background: var(--erro-bg); border-left: 4px solid var(--erro); color: #7A1A14; display: block; }
-  .feedback.tempo   { background: #FFF3CD; border-left: 4px solid var(--dourado); color: #7A5500; display: block; }
-  .feedback strong  { font-weight: 700; }
+/* ═══ TELA QUESTÃO ═══ */
+.questao-wrap{
+  display:grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: calc(100vh - 130px);
+  gap:1.25rem;
+}
 
-  .proximo-wrap { text-align: right; margin-top: 1.4rem; }
+/* Topo: progresso + timer */
+.questao-topo{
+  display:flex; align-items:center; gap:1rem;
+}
+.progresso-wrap{ flex:1; }
+.progresso-meta{
+  display:flex; justify-content:space-between;
+  font-size:0.78rem; color:var(--tx3);
+  margin-bottom:0.5rem; font-weight:600;
+}
+.progresso-track{
+  height:6px; background:var(--f3); border-radius:99px; overflow:hidden;
+}
+.progresso-fill{
+  height:100%;
+  background: linear-gradient(90deg, var(--v2), var(--v1));
+  border-radius:99px;
+  transition:width 0.5s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 0 8px rgba(34,197,94,0.5);
+}
 
-  /* ── Resultado ── */
-  .resultado-centro { text-align: center; padding: 1rem 0 1.5rem; }
-  .resultado-icone  { font-size: 4.5rem; margin-bottom: 0.5rem; }
-  .resultado-titulo {
-    font-family: 'IM Fell English', serif;
-    font-size: 2.2rem; color: var(--verde-escuro); margin-bottom: 0.4rem;
-  }
-  .resultado-badge {
-    display: inline-block;
-    background: var(--verde-escuro); color: var(--branco);
-    font-family: 'IM Fell English', serif;
-    padding: 0.4rem 1.4rem; border-radius: 99px;
-    margin: 0.8rem 0 0.5rem; border: 2px solid var(--dourado);
-    font-size: 1.05rem;
-  }
-  .resultado-pontos {
-    font-size: 4rem; font-family: 'IM Fell English', serif;
-    color: var(--verde-medio); line-height: 1;
-  }
-  .resultado-total { font-size: 0.95rem; color: #777; margin-bottom: 0.5rem; }
-  .resultado-nome-turma {
-    font-size: 0.9rem; color: #888;
-    font-style: italic; margin-bottom: 1.5rem;
-  }
+/* Timer anel */
+.timer-ring{ flex-shrink:0; position:relative; }
+.timer-svg{ width:64px; height:64px; transform:rotate(-90deg); }
+.timer-track{ fill:none; stroke:var(--f3); stroke-width:5; }
+.timer-arc{
+  fill:none; stroke:var(--v1); stroke-width:5;
+  stroke-linecap:round;
+  transition: stroke-dashoffset 0.9s linear, stroke 0.3s;
+}
+.timer-arc.hot{ stroke: var(--er); }
+.timer-num{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem; font-weight:700; color:var(--tx);
+  transition:color 0.3s;
+}
+.timer-num.hot{ color:var(--er); }
 
-  /* Gabarito 2 colunas em tablet */
-  .gabarito-titulo {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.15rem; color: var(--verde-escuro);
-    padding-bottom: 0.5rem; border-bottom: 2px solid var(--bege-escuro);
-    margin-bottom: 0.8rem;
-  }
-  .gabarito-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  @media (max-width: 600px) { .gabarito-grid { grid-template-columns: 1fr; } }
-  .gabarito-item {
-    display: flex; align-items: flex-start; gap: 0.6rem;
-    padding: 0.7rem 0.8rem;
-    border: 1px solid var(--bege-escuro); border-radius: 4px;
-    font-size: 0.88rem; line-height: 1.4;
-    background: #FAFAF7;
-  }
-  .gabarito-icone { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
-  .gabarito-pergunta { color: #555; }
-  .gabarito-resposta { color: var(--acerto); font-weight: 600; margin-top: 2px; }
-  .gabarito-resposta.errada-resp { color: var(--erro); }
+/* Card pergunta */
+.pergunta-card{
+  background: var(--f2);
+  border:1px solid var(--f3);
+  border-radius: var(--r);
+  padding: 2rem;
+  flex:1;
+}
+.art-label{
+  font-size:0.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--tx3); margin-bottom:1rem;
+}
+.pergunta-txt{
+  font-family:'Playfair Display',serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  line-height:1.45; color:var(--tx);
+  margin-bottom:1.6rem;
+}
 
-  .resultado-acoes {
-    display: flex; gap: 1rem; flex-wrap: wrap;
-    justify-content: center; margin-top: 1.8rem;
-  }
+/* Alternativas 2x2 */
+.alts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.75rem;
+}
+@media(max-width:500px){ .alts{ grid-template-columns:1fr; } }
 
-  /* ── Ranking ── */
-  .ranking-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 1.5rem;
-  }
-  .ranking-titulo {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.6rem; color: var(--verde-escuro);
-  }
-  .ranking-filtro {
-    display: flex; gap: 0.5rem;
-  }
-  .filtro-btn {
-    padding: 0.45rem 1rem;
-    font-size: 0.8rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.06em;
-    border: 1.5px solid var(--bege-escuro);
-    border-radius: 3px; background: var(--branco);
-    color: #666; cursor: pointer; transition: all 0.15s;
-  }
-  .filtro-btn.ativo {
-    background: var(--verde-escuro); color: var(--branco);
-    border-color: var(--verde-escuro);
-  }
-  .filtro-btn:hover:not(.ativo) { border-color: var(--verde-claro); color: var(--verde-medio); }
+.alt{
+  display:flex; align-items:flex-start; gap:0.75rem;
+  padding:1rem 1.1rem;
+  background:var(--f);
+  border:1.5px solid var(--f3);
+  border-radius:var(--r2);
+  cursor:pointer; text-align:left;
+  font-size:0.95rem; color:var(--tx2); line-height:1.4;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  min-height:64px;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.alt:hover:not(.bloq){
+  border-color:var(--v1);
+  background: rgba(34,197,94,0.07);
+  transform:translateY(-2px);
+}
+.alt:active:not(.bloq){ transform:scale(0.98); }
+.alt-letra{
+  width:28px; height:28px; border-radius:8px; flex-shrink:0;
+  background:var(--f3); color:var(--tx2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem; font-weight:700;
+  transition:background 0.2s, color 0.2s;
+}
+.alt.ok{ border-color:var(--ok); background:var(--ok-bg); color:var(--tx); }
+.alt.ok .alt-letra{ background:var(--ok); color:#000; }
+.alt.err{ border-color:var(--er); background:var(--er-bg); color:var(--tx); }
+.alt.err .alt-letra{ background:var(--er); color:#fff; }
+.alt.bloq{ cursor:default; pointer-events:none; }
 
-  .ranking-loading {
-    text-align: center; padding: 3rem;
-    color: #999; font-size: 0.95rem;
-  }
-  .ranking-loading .spin {
-    display: inline-block; font-size: 2rem;
-    animation: girar 1s linear infinite;
-  }
-  @keyframes girar { to { transform: rotate(360deg); } }
+/* Feedback */
+.feedback{
+  border-radius:var(--r2); padding:1rem 1.2rem;
+  font-size:0.92rem; line-height:1.55; display:none;
+  margin-top:1rem;
+}
+.feedback strong{ font-weight:700; }
+.feedback.ok  { background:var(--ok-bg); border-left:3px solid var(--ok); color:var(--ok); display:block; }
+.feedback.err { background:var(--er-bg); border-left:3px solid var(--er); color:var(--er); display:block; }
+.feedback.tempo{ background:var(--am-bg); border-left:3px solid var(--am); color:var(--am); display:block; }
+.feedback p{ color:var(--tx2); margin-top:0.4rem; font-size:0.88rem; }
 
-  .ranking-vazio {
-    text-align: center; padding: 3rem;
-    color: #bbb;
-  }
-  .ranking-vazio .icone { font-size: 2.5rem; margin-bottom: 0.5rem; }
-  .ranking-vazio p { font-size: 0.95rem; }
+/* Rodapé questão */
+.questao-footer{
+  display:flex; justify-content:flex-end; align-items:center;
+  gap:1rem;
+}
+.pts-atual{
+  font-size:0.85rem; color:var(--tx3); font-weight:600;
+}
+.pts-atual span{ color:var(--v1); font-size:1.1rem; }
 
-  .ranking-tabela { width: 100%; border-collapse: collapse; }
-  .ranking-tabela th {
-    font-size: 0.75rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--verde-medio); padding: 0.6rem 1rem;
-    text-align: left; border-bottom: 2px solid var(--bege-escuro);
-  }
-  .ranking-tabela td {
-    padding: 0.85rem 1rem;
-    font-size: 0.95rem;
-    border-bottom: 1px solid var(--bege-escuro);
-    vertical-align: middle;
-  }
-  .ranking-tabela tr:last-child td { border-bottom: none; }
-  .ranking-tabela tr:hover td { background: #FAFAF7; }
+/* ═══ TELA RESULTADO ═══ */
+.resultado-hero{
+  text-align:center; padding:2.5rem 1rem 2rem;
+}
+.resultado-icone-wrap{
+  width:100px; height:100px; border-radius:50%;
+  background: linear-gradient(135deg, var(--f2), var(--f3));
+  border: 2px solid var(--v1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:3.2rem; margin:0 auto 1.2rem;
+  box-shadow: 0 0 40px rgba(34,197,94,0.2);
+}
+.resultado-titulo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,4vw,2.4rem); font-weight:900;
+  color:var(--tx); margin-bottom:0.4rem;
+}
+.resultado-subtitulo{ font-size:0.9rem; color:var(--tx3); margin-bottom:1.5rem; }
+.resultado-score-ring{
+  display:inline-flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  width:120px; height:120px; border-radius:50%;
+  border: 3px solid var(--am);
+  background: var(--am-bg);
+  margin-bottom:1.5rem;
+  box-shadow: 0 0 30px rgba(250,204,21,0.2);
+}
+.score-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem; font-weight:900; color:var(--am); line-height:1;
+}
+.score-den{ font-size:0.85rem; color:var(--tx3); margin-top:2px; }
+.resultado-nome{
+  font-size:0.9rem; color:var(--tx3); font-style:italic;
+  margin-bottom:0.3rem;
+}
+.resultado-status{ font-size:0.82rem; color:var(--tx3); min-height:1.4rem; }
 
-  .pos-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 50%;
-    font-weight: 700; font-size: 0.85rem;
-    background: var(--bege-escuro); color: #666;
-  }
-  .pos-badge.ouro  { background: #FFD700; color: #7A5000; }
-  .pos-badge.prata { background: #C0C0C0; color: #444; }
-  .pos-badge.bronze{ background: #CD7F32; color: var(--branco); }
+/* Gabarito */
+.gabarito-titulo{
+  font-size:0.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.12em;
+  color:var(--v1); margin:2rem 0 1rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.gabarito-titulo::after{
+  content:''; flex:1; height:1px; background:var(--f3);
+}
+.gabarito-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;
+}
+@media(max-width:560px){ .gabarito-grid{ grid-template-columns:1fr; } }
+.gab-item{
+  display:flex; gap:0.6rem; align-items:flex-start;
+  background:var(--f2); border:1px solid var(--f3);
+  border-radius:var(--r2); padding:0.75rem 0.85rem;
+  font-size:0.85rem; line-height:1.4;
+}
+.gab-icon{ flex-shrink:0; font-size:0.95rem; margin-top:1px; }
+.gab-q{ color:var(--tx3); }
+.gab-a{ font-weight:600; margin-top:2px; }
+.gab-a.ok{ color:var(--ok); }
+.gab-a.err{ color:var(--er); }
 
-  .nome-cell { font-weight: 600; color: var(--verde-escuro); }
-  .turma-pill {
-    display: inline-block;
-    padding: 0.2rem 0.65rem;
-    background: var(--verde-fraco);
-    color: var(--verde-escuro);
-    border-radius: 99px;
-    font-size: 0.78rem; font-weight: 600;
-  }
-  .pontos-cell {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.3rem; color: var(--verde-medio);
-    font-weight: 700;
-  }
-  .pontos-cell span { font-size: 0.78rem; color: #aaa; font-family: 'Inter', sans-serif; }
-  .data-cell { font-size: 0.8rem; color: #aaa; }
+.resultado-acoes{
+  display:flex; gap:0.75rem; flex-wrap:wrap;
+  justify-content:center; margin-top:2rem;
+}
 
-  /* ── Notificação (toast) ── */
-  .toast {
-    position: fixed; bottom: 2rem; left: 50%;
-    transform: translateX(-50%) translateY(4rem);
-    background: var(--verde-escuro); color: var(--branco);
-    padding: 0.85rem 1.6rem; border-radius: 5px;
-    font-size: 0.9rem; font-weight: 600;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    transition: transform 0.35s ease, opacity 0.35s;
-    opacity: 0; z-index: 100;
-    white-space: nowrap;
-  }
-  .toast.visivel { transform: translateX(-50%) translateY(0); opacity: 1; }
-  .toast.sucesso { background: var(--acerto); }
-  .toast.falha   { background: var(--erro); }
+/* ═══ TELA RANKING ═══ */
+.ranking-header{
+  margin-bottom:1.5rem;
+}
+.ranking-titulo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem; font-weight:900; color:var(--tx);
+  margin-bottom:0.35rem;
+}
+.ranking-sub{ font-size:0.85rem; color:var(--tx3); margin-bottom:1.25rem; }
 
-  /* ── Rodapé ── */
-  .rodape {
-    text-align: center; font-size: 0.72rem;
-    color: #bbb; margin-top: 3rem;
-    letter-spacing: 0.06em; text-transform: uppercase;
-  }
+.filtros{
+  display:flex; flex-wrap:wrap; gap:0.5rem;
+}
+.filtro-btn{
+  padding:0.45rem 1rem;
+  border-radius:99px; border:1.5px solid var(--f3);
+  background:transparent; color:var(--tx3);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.8rem; font-weight:600;
+  cursor:pointer; transition:all 0.15s;
+}
+.filtro-btn.on{ background:var(--v2); border-color:var(--v2); color:#fff; }
+.filtro-btn:hover:not(.on){ border-color:var(--v1); color:var(--v1); }
+
+.ranking-lista{ display:flex; flex-direction:column; gap:0.6rem; margin-top:1.25rem; }
+
+.rank-card{
+  display:grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items:center; gap:1rem;
+  background:var(--f2); border:1px solid var(--f3);
+  border-radius:var(--r2); padding:1rem 1.2rem;
+  transition: border-color 0.15s;
+}
+.rank-card.top1{ border-color:var(--am); background: linear-gradient(90deg, rgba(250,204,21,0.08), var(--f2)); }
+.rank-card.top2{ border-color:#C0C0C0; background: linear-gradient(90deg, rgba(192,192,192,0.06), var(--f2)); }
+.rank-card.top3{ border-color:#CD7F32; background: linear-gradient(90deg, rgba(205,127,50,0.08), var(--f2)); }
+
+.rank-pos{
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1rem; font-weight:900;
+  background:var(--f3); color:var(--tx3);
+  flex-shrink:0;
+}
+.rank-card.top1 .rank-pos{ background:var(--am); color:#000; }
+.rank-card.top2 .rank-pos{ background:#C0C0C0; color:#222; }
+.rank-card.top3 .rank-pos{ background:#CD7F32; color:#fff; }
+
+.rank-info{}
+.rank-nome{ font-weight:700; font-size:1rem; color:var(--tx); }
+.rank-turma{
+  display:inline-block; margin-top:3px;
+  padding:0.15rem 0.6rem; border-radius:99px;
+  background:rgba(34,197,94,0.12); color:var(--v1);
+  font-size:0.75rem; font-weight:600;
+}
+.rank-score{
+  text-align:right;
+}
+.rank-pts{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem; font-weight:900; color:var(--v1); line-height:1;
+}
+.rank-pts-den{ font-size:0.75rem; color:var(--tx3); margin-top:1px; }
+
+.ranking-vazio{
+  text-align:center; padding:4rem 1rem;
+  color:var(--tx3);
+}
+.ranking-vazio .big{ font-size:3rem; margin-bottom:0.75rem; }
+.ranking-vazio p{ font-size:0.95rem; line-height:1.6; }
+
+.ranking-loading{
+  text-align:center; padding:4rem 1rem; color:var(--tx3);
+}
+.spin{ display:inline-block; font-size:2rem; animation:girar 1s linear infinite; }
+@keyframes girar{ to{ transform:rotate(360deg); } }
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed; bottom:2rem; left:50%;
+  transform:translateX(-50%) translateY(5rem);
+  background:var(--f2); border:1px solid var(--v1);
+  color:var(--tx); padding:0.85rem 1.6rem;
+  border-radius:99px; font-size:0.9rem; font-weight:600;
+  box-shadow:var(--shadow);
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.35s;
+  opacity:0; z-index:100; white-space:nowrap;
+}
+.toast.vis{ transform:translateX(-50%) translateY(0); opacity:1; }
+.toast.ok{ border-color:var(--ok); }
+.toast.err{ border-color:var(--er); }
+
+/* ═══ FOOTER ═══ */
+.footer{
+  text-align:center; padding:2rem 1.5rem 1.5rem;
+  font-size:0.7rem; color:var(--tx3);
+  text-transform:uppercase; letter-spacing:0.1em;
+}
 </style>
 </head>
 <body>
 
-<div class="leaves-container" id="leaves"></div>
+<!-- Fundo floresta SVG -->
+<div class="bg-forest">
+  <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sky" cx="50%" cy="0%" r="80%">
+        <stop offset="0%" stop-color="#0D2B1A"/>
+        <stop offset="100%" stop-color="#050F09"/>
+      </radialGradient>
+    </defs>
+    <rect width="1000" height="700" fill="url(#sky)"/>
+    <!-- Lua -->
+    <circle cx="820" cy="90" r="42" fill="#1C3828" opacity="0.8"/>
+    <circle cx="810" cy="82" r="42" fill="#0D2B1A" opacity="0.9"/>
+    <!-- Estrelas -->
+    <circle cx="120" cy="60" r="1.5" fill="#4ADE80" opacity="0.6"/>
+    <circle cx="250" cy="40" r="1" fill="#4ADE80" opacity="0.4"/>
+    <circle cx="400" cy="80" r="1.2" fill="#4ADE80" opacity="0.5"/>
+    <circle cx="550" cy="30" r="1.8" fill="#9DC4AD" opacity="0.5"/>
+    <circle cx="700" cy="55" r="1" fill="#9DC4AD" opacity="0.4"/>
+    <circle cx="900" cy="35" r="1.4" fill="#4ADE80" opacity="0.3"/>
+    <circle cx="180" cy="130" r="1" fill="#9DC4AD" opacity="0.3"/>
+    <circle cx="650" cy="100" r="1.2" fill="#4ADE80" opacity="0.3"/>
+    <!-- Árvores fundo (silhueta) -->
+    <!-- Esquerda -->
+    <polygon points="0,700 60,400 80,700" fill="#071510" opacity="0.9"/>
+    <polygon points="30,700 90,350 120,700" fill="#0A1C12" opacity="0.8"/>
+    <polygon points="-20,700 50,450 100,700" fill="#060F0A"/>
+    <!-- Centro-esquerda -->
+    <polygon points="180,700 240,320 290,700" fill="#071510" opacity="0.85"/>
+    <polygon points="160,700 230,380 280,700" fill="#0A1C12" opacity="0.7"/>
+    <!-- Centro -->
+    <polygon points="420,700 490,280 560,700" fill="#071510" opacity="0.9"/>
+    <polygon points="400,700 470,340 530,700" fill="#060F0A"/>
+    <!-- Centro-direita -->
+    <polygon points="620,700 680,310 740,700" fill="#0A1C12" opacity="0.8"/>
+    <polygon points="640,700 700,370 760,700" fill="#071510" opacity="0.7"/>
+    <!-- Direita -->
+    <polygon points="850,700 910,360 960,700" fill="#071510" opacity="0.85"/>
+    <polygon points="880,700 940,290 1000,700" fill="#060F0A"/>
+    <polygon points="920,700 970,400 1020,700" fill="#0A1C12" opacity="0.8"/>
+    <!-- Solo -->
+    <rect x="0" y="680" width="1000" height="20" fill="#060F0A"/>
+    <!-- Brilho esverdeado no chão -->
+    <ellipse cx="500" cy="700" rx="600" ry="80" fill="#0D2B1A" opacity="0.5"/>
+  </svg>
+</div>
 
-<header class="header">
-  <div class="selo">🌿</div>
-  <h1>Quiz Ambiental Interativo</h1>
-  <div class="subtitulo">Projeto de Extensão — Direito Ambiental &amp; Sustentabilidade</div>
-  <p class="art225">"Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida." — Art. 225, CF/1988</p>
-</header>
+<!-- Partículas -->
+<div class="particles" id="particles"></div>
 
-<nav class="nav-tabs">
-  <div class="nav-tab ativa" id="tab-quiz" onclick="mudarTab('quiz')">🎯 Quiz</div>
-  <div class="nav-tab" id="tab-ranking" onclick="mudarTab('ranking')">🏆 Ranking</div>
-</nav>
+<div class="app">
 
-<main class="main">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-text">
+        <h1>Quiz Ambiental</h1>
+        <p>Direito Ambiental · Art. 225 CF/88</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn ativa" id="tab-quiz" onclick="mudarTab('quiz')">🎯 Quiz</button>
+      <button class="nav-btn" id="tab-ranking" onclick="mudarTab('ranking')">🏆 Ranking</button>
+    </nav>
+  </header>
 
-  <!-- ═══════ TELA INTRO ═══════ -->
-  <div class="tela ativa" id="tela-intro">
-    <div class="card">
-      <div class="card-top-bar"></div>
-      <div class="card-body">
-        <div class="intro-grid">
-          <!-- Esquerda: regras -->
-          <div>
-            <h2 class="intro-titulo">Bem-vindo ao Quiz! 🌱</h2>
-            <p class="intro-desc">Teste seus conhecimentos sobre <strong>meio ambiente, reciclagem e sustentabilidade</strong>. Responda rápido e dispute uma vaga no ranking!</p>
-            <ul class="regra-lista">
-              <li><span class="ri">📋</span> 10 perguntas sobre Direito Ambiental</li>
-              <li><span class="ri">⏱️</span> 10 segundos por pergunta</li>
-              <li><span class="ri">✅</span> Resposta comentada a cada questão</li>
-              <li><span class="ri">🏆</span> Classificação salva no ranking</li>
-            </ul>
+  <main class="main">
+
+    <!-- ══════ TELA INTRO ══════ -->
+    <div class="tela ativa" id="tela-intro">
+      <div class="intro-hero">
+        <div class="art-badge">Projeto de Extensão · Escola Tancredo Neves</div>
+        <h2>Quanto você sabe sobre o <em>Meio Ambiente?</em></h2>
+        <p class="citacao">"Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida." — Art. 225, CF/1988</p>
+      </div>
+
+      <div class="intro-body">
+        <!-- Regras -->
+        <div class="regras-card">
+          <div class="card-label">Como funciona</div>
+          <ul class="regras-lista">
+            <li class="regra-item"><div class="regra-icon">📋</div>10 perguntas sobre meio ambiente e sustentabilidade</li>
+            <li class="regra-item"><div class="regra-icon">⏱️</div>10 segundos para responder cada questão</li>
+            <li class="regra-item"><div class="regra-icon">💡</div>Explicação comentada após cada resposta</li>
+            <li class="regra-item"><div class="regra-icon">🏆</div>Pontuação salva automaticamente no ranking</li>
+          </ul>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+          <div class="card-label">Antes de começar</div>
+          <div class="form-group">
+            <label class="form-label" for="inp-nome">Seu nome completo</label>
+            <input class="form-input" id="inp-nome" type="text" placeholder="Ex: João Pedro Silva" maxlength="80" autocomplete="name">
+            <div class="form-err" id="err-nome">Por favor, informe seu nome.</div>
           </div>
-          <!-- Direita: identificação -->
-          <div class="form-section">
-            <h3>Antes de começar…</h3>
-            <div class="form-group">
-              <label for="inp-nome">Seu nome completo</label>
-              <input type="text" id="inp-nome" placeholder="Ex: João Pedro Silva" maxlength="80" autocomplete="name">
-              <div class="form-erro" id="erro-nome">Por favor, informe seu nome.</div>
+          <div class="form-group">
+            <label class="form-label" for="inp-turma">Turma</label>
+            <div class="form-select-wrap">
+              <select class="form-select" id="inp-turma">
+                <option value="">Selecione a turma…</option>
+                <option>1º A</option><option>1º B</option><option>1º C</option>
+                <option>2º A</option><option>2º B</option><option>2º C</option>
+                <option>3º A</option><option>3º B</option><option>3º C</option>
+                <option>Outro</option>
+              </select>
             </div>
-            <div class="form-group">
-              <label for="inp-turma">Turma</label>
-              <div class="select-wrap">
-                <select id="inp-turma">
-                  <option value="">Selecione a turma…</option>
-                  <option>1º A</option>
-                  <option>1º B</option>
-                  <option>1º C</option>
-                  <option>2º A</option>
-                  <option>2º B</option>
-                  <option>2º C</option>
-                  <option>3º A</option>
-                  <option>3º B</option>
-                  <option>3º C</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-              <div class="form-erro" id="erro-turma">Por favor, selecione a turma.</div>
-            </div>
-            <button class="btn btn-primario btn-full btn-lg" onclick="validarEIniciar()">Iniciar Quiz →</button>
+            <div class="form-err" id="err-turma">Por favor, selecione a turma.</div>
           </div>
+          <button class="btn btn-verde btn-full btn-lg" onclick="validarEIniciar()">Iniciar Quiz →</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ═══════ TELA QUESTÃO ═══════ -->
-  <div class="tela" id="tela-questao">
-    <div class="card">
-      <div class="card-top-bar"></div>
-      <div class="card-body">
-        <div class="progresso-wrap">
-          <div class="progresso-bg">
-            <div class="progresso-fill" id="progresso-fill" style="width:0%"></div>
+    <!-- ══════ TELA QUESTÃO ══════ -->
+    <div class="tela" id="tela-questao">
+      <div class="questao-wrap">
+
+        <!-- Topo -->
+        <div class="questao-topo">
+          <div class="progresso-wrap">
+            <div class="progresso-meta">
+              <span id="prog-label">Questão 1 de 10</span>
+              <span id="art-label">Art. 1º</span>
+            </div>
+            <div class="progresso-track">
+              <div class="progresso-fill" id="prog-fill" style="width:0%"></div>
+            </div>
           </div>
-          <div class="progresso-texto" id="progresso-texto">Questão 1 de 10</div>
-        </div>
-
-        <div class="questao-header">
-          <div class="numero-questao" id="numero-questao">Art. 1º</div>
-          <div class="cronometro-wrap">
-            <svg class="cronometro-svg" viewBox="0 0 52 52">
-              <circle class="crono-bg" cx="26" cy="26" r="22"/>
-              <circle class="crono-arco" id="crono-arco" cx="26" cy="26" r="22"
-                stroke-dasharray="138.23" stroke-dashoffset="0"/>
-              <text class="crono-numero" id="crono-num" x="26" y="26">10</text>
+          <div class="timer-ring">
+            <svg class="timer-svg" viewBox="0 0 64 64">
+              <circle class="timer-track" cx="32" cy="32" r="27"/>
+              <circle class="timer-arc" id="timer-arc" cx="32" cy="32" r="27"
+                stroke-dasharray="169.6" stroke-dashoffset="0"/>
             </svg>
-            <span class="crono-label">seg</span>
+            <div class="timer-num" id="timer-num">10</div>
           </div>
         </div>
 
-        <div class="pergunta-texto" id="pergunta-texto"></div>
-        <div class="alternativas" id="alternativas"></div>
-        <div class="feedback" id="feedback"></div>
-        <div class="proximo-wrap">
-          <button class="btn btn-primario" id="btn-proximo" style="display:none" onclick="proximaQuestao()">Próxima →</button>
+        <!-- Pergunta + alternativas -->
+        <div class="pergunta-card">
+          <div class="art-label" id="questao-art">Questão 01</div>
+          <div class="pergunta-txt" id="pergunta-txt"></div>
+          <div class="alts" id="alts"></div>
+          <div class="feedback" id="feedback"></div>
         </div>
+
+        <!-- Footer -->
+        <div class="questao-footer">
+          <div class="pts-atual">Pontos: <span id="pts-live">0</span></div>
+          <button class="btn btn-verde" id="btn-prox" style="display:none" onclick="proximaQuestao()">Próxima →</button>
+        </div>
+
       </div>
     </div>
-  </div>
 
-  <!-- ═══════ TELA RESULTADO ═══════ -->
-  <div class="tela" id="tela-resultado">
-    <div class="card">
-      <div class="card-top-bar dourado"></div>
-      <div class="card-body">
-        <div class="resultado-centro">
-          <div class="resultado-icone" id="resultado-icone">🏆</div>
-          <div class="resultado-titulo" id="resultado-titulo">Herói do Planeta</div>
-          <div class="resultado-badge" id="resultado-badge">10 / 10</div>
-          <div class="resultado-pontos" id="resultado-pontos">10</div>
-          <div class="resultado-total">pontos conquistados</div>
-          <div class="resultado-nome-turma" id="resultado-nome-turma"></div>
-          <div id="resultado-status" style="font-size:0.85rem;color:#888;min-height:1.4rem;"></div>
+    <!-- ══════ TELA RESULTADO ══════ -->
+    <div class="tela" id="tela-resultado">
+      <div class="resultado-hero">
+        <div class="resultado-icone-wrap" id="res-icone">🏆</div>
+        <div class="resultado-titulo" id="res-titulo">Herói do Planeta</div>
+        <div class="resultado-subtitulo" id="res-sub">Desempenho excepcional!</div>
+        <div class="resultado-score-ring">
+          <div class="score-num" id="res-pts">10</div>
+          <div class="score-den" id="res-den">de 10 pontos</div>
         </div>
+        <div class="resultado-nome" id="res-nome"></div>
+        <div class="resultado-status" id="res-status"></div>
+      </div>
 
-        <div class="gabarito-titulo">📋 Gabarito Comentado</div>
-        <div class="gabarito-grid" id="gabarito-lista"></div>
+      <div class="gabarito-titulo">Gabarito Comentado</div>
+      <div class="gabarito-grid" id="gabarito"></div>
 
-        <div class="resultado-acoes">
-          <button class="btn btn-primario" onclick="reiniciarQuiz()">Jogar Novamente ↺</button>
-          <button class="btn btn-secundario" onclick="verRanking()">Ver Ranking 🏆</button>
-        </div>
+      <div class="resultado-acoes">
+        <button class="btn btn-outline" onclick="reiniciarQuiz()">↺ Jogar Novamente</button>
+        <button class="btn btn-verde" onclick="verRanking()">🏆 Ver Ranking</button>
       </div>
     </div>
-  </div>
 
-  <!-- ═══════ TELA RANKING ═══════ -->
-  <div class="tela" id="tela-ranking">
-    <div class="card">
-      <div class="card-top-bar dourado"></div>
-      <div class="card-body">
-        <div class="ranking-header">
-          <div class="ranking-titulo">🏆 Ranking Geral</div>
-          <div class="ranking-filtro" id="filtro-turmas"></div>
-        </div>
-        <div id="ranking-conteudo">
-          <div class="ranking-loading"><div class="spin">🌿</div><br>Carregando…</div>
-        </div>
+    <!-- ══════ TELA RANKING ══════ -->
+    <div class="tela" id="tela-ranking">
+      <div class="ranking-header">
+        <div class="ranking-titulo">🏆 Ranking</div>
+        <div class="ranking-sub">Melhores resultados · Quiz Ambiental</div>
+        <div class="filtros" id="filtros"></div>
+      </div>
+      <div id="ranking-body">
+        <div class="ranking-loading"><div class="spin">🌿</div><br><br>Carregando…</div>
       </div>
     </div>
-  </div>
 
-</main>
+  </main>
 
-<div class="rodape">Escola Tancredo Neves · Universidade e Escola: Construindo Cidadania Através do Direito</div>
+  <footer class="footer">Escola Tancredo Neves · Universidade e Escola: Construindo Cidadania Através do Direito</footer>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// ══════════════════════════════════════════
-//  CONFIGURAÇÃO SUPABASE
-//  Substitua as duas constantes abaixo
-// ══════════════════════════════════════════
+// ══ CONFIG SUPABASE ══
 const SUPABASE_URL  = 'https://aatfcnngjvletuxcmvcv.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_7ktlQoAgkRMBzgaYosj8sQ_Aoaae9Kr';
 
-// ══════════════════════════════════════════
-//  PERGUNTAS
-// ══════════════════════════════════════════
+// ══ PERGUNTAS ══
 const PERGUNTAS = [
-  {
-    pergunta: "Qual destas ações ajuda a preservar o meio ambiente?",
-    alternativas: ["Jogar lixo nos rios","Queimar lixo doméstico","Separar os resíduos para reciclagem","Desperdiçar água"],
-    correta: 2,
-    explicacao: "Separar os resíduos para reciclagem reduz a quantidade de lixo em aterros, economiza energia e preserva recursos naturais."
-  },
-  {
-    pergunta: "Qual é a cor da lixeira destinada ao papel?",
-    alternativas: ["Verde","Azul","Vermelha","Amarela"],
-    correta: 1,
-    explicacao: "Na coleta seletiva brasileira, a lixeira AZUL é destinada ao papel e papelão."
-  },
-  {
-    pergunta: "O que significa reciclar?",
-    alternativas: ["Jogar fora","Reutilizar materiais transformando-os em novos produtos","Enterrar resíduos","Queimar resíduos"],
-    correta: 1,
-    explicacao: "Reciclar é o processo de transformar materiais usados em novos produtos, reduzindo o consumo de matérias-primas e a geração de resíduos."
-  },
-  {
-    pergunta: "Qual destas fontes de energia é renovável?",
-    alternativas: ["Petróleo","Carvão Mineral","Energia Solar","Gasolina"],
-    correta: 2,
-    explicacao: "A energia solar é renovável porque provém do sol, uma fonte inesgotável. Petróleo, carvão e gasolina são combustíveis fósseis não renováveis."
-  },
-  {
-    pergunta: "Quanto tempo aproximadamente uma garrafa plástica pode levar para se decompor?",
-    alternativas: ["1 ano","10 anos","50 anos","Mais de 400 anos"],
-    correta: 3,
-    explicacao: "Uma garrafa PET pode levar entre 400 e 500 anos para se decompor, tornando a reciclagem essencial para reduzir o impacto ambiental."
-  },
-  {
-    pergunta: "Qual atitude contribui para a economia de água?",
-    alternativas: ["Lavar calçadas com mangueira diariamente","Tomar banhos demorados","Fechar a torneira ao escovar os dentes","Deixar vazamentos sem conserto"],
-    correta: 2,
-    explicacao: "Fechar a torneira ao escovar os dentes pode economizar até 12 litros de água por minuto — uma atitude simples com grande impacto."
-  },
-  {
-    pergunta: "As árvores são importantes porque:",
-    alternativas: ["Produzem lixo","Aumentam a poluição","Produzem oxigênio e ajudam no equilíbrio ambiental","Consomem toda a água do planeta"],
-    correta: 2,
-    explicacao: "As árvores realizam fotossíntese, produzindo oxigênio, absorvendo CO₂, regulando a temperatura e protegendo o solo da erosão."
-  },
-  {
-    pergunta: "O que é coleta seletiva?",
-    alternativas: ["Misturar todos os tipos de lixo","Separar os resíduos conforme o tipo de material","Jogar lixo em terrenos vazios","Queimar resíduos"],
-    correta: 1,
-    explicacao: "Coleta seletiva é a separação dos resíduos sólidos por tipo (papel, plástico, metal, vidro, orgânico), facilitando a reciclagem e o reaproveitamento."
-  },
-  {
-    pergunta: "Qual destes materiais é reciclável?",
-    alternativas: ["Papel","Garrafa PET","Lata de alumínio","Todos os anteriores"],
-    correta: 3,
-    explicacao: "Papel, plástico (PET) e alumínio são todos recicláveis. Reciclar uma lata de alumínio economiza energia suficiente para manter uma TV ligada por 3 horas."
-  },
-  {
-    pergunta: "O que significa sustentabilidade?",
-    alternativas: [
-      "Utilizar recursos naturais de forma consciente para atender às necessidades atuais sem prejudicar as futuras gerações",
-      "Consumir sem limites",
-      "Produzir mais lixo",
-      "Desmatar áreas verdes"
-    ],
-    correta: 0,
-    explicacao: "Sustentabilidade é o desenvolvimento que satisfaz as necessidades do presente sem comprometer a capacidade das gerações futuras — conceito central no art. 225 da CF/1988."
-  }
+  { pergunta:"Qual destas ações ajuda a preservar o meio ambiente?", alternativas:["Jogar lixo nos rios","Queimar lixo doméstico","Separar resíduos para reciclagem","Desperdiçar água"], correta:2, explicacao:"Separar os resíduos para reciclagem reduz o lixo em aterros, economiza energia e preserva recursos naturais." },
+  { pergunta:"Qual é a cor da lixeira destinada ao papel?", alternativas:["Verde","Azul","Vermelha","Amarela"], correta:1, explicacao:"Na coleta seletiva brasileira, a lixeira AZUL é destinada ao papel e papelão." },
+  { pergunta:"O que significa reciclar?", alternativas:["Jogar fora","Reutilizar materiais transformando-os em novos produtos","Enterrar resíduos","Queimar resíduos"], correta:1, explicacao:"Reciclar é transformar materiais usados em novos produtos, reduzindo consumo de matérias-primas." },
+  { pergunta:"Qual destas fontes de energia é renovável?", alternativas:["Petróleo","Carvão Mineral","Energia Solar","Gasolina"], correta:2, explicacao:"A energia solar é renovável — provém do sol, uma fonte inesgotável. Petróleo, carvão e gasolina são combustíveis fósseis." },
+  { pergunta:"Quanto tempo uma garrafa plástica pode levar para se decompor?", alternativas:["1 ano","10 anos","50 anos","Mais de 400 anos"], correta:3, explicacao:"Uma garrafa PET pode levar entre 400 e 500 anos para se decompor, tornando a reciclagem essencial." },
+  { pergunta:"Qual atitude contribui para a economia de água?", alternativas:["Lavar calçadas com mangueira diariamente","Tomar banhos demorados","Fechar a torneira ao escovar os dentes","Deixar vazamentos sem conserto"], correta:2, explicacao:"Fechar a torneira ao escovar os dentes economiza até 12 litros por minuto — uma atitude simples com grande impacto." },
+  { pergunta:"As árvores são importantes porque:", alternativas:["Produzem lixo","Aumentam a poluição","Produzem oxigênio e ajudam no equilíbrio ambiental","Consomem toda a água do planeta"], correta:2, explicacao:"As árvores realizam fotossíntese, produzem oxigênio, absorvem CO₂ e protegem o solo da erosão." },
+  { pergunta:"O que é coleta seletiva?", alternativas:["Misturar todos os tipos de lixo","Separar os resíduos conforme o tipo de material","Jogar lixo em terrenos vazios","Queimar resíduos"], correta:1, explicacao:"Coleta seletiva é a separação dos resíduos por tipo (papel, plástico, metal, vidro, orgânico), facilitando a reciclagem." },
+  { pergunta:"Qual destes materiais é reciclável?", alternativas:["Papel","Garrafa PET","Lata de alumínio","Todos os anteriores"], correta:3, explicacao:"Papel, plástico PET e alumínio são todos recicláveis. Uma lata de alumínio reciclada economiza energia para uma TV ligada por 3 horas." },
+  { pergunta:"O que significa sustentabilidade?", alternativas:["Usar recursos naturais sem prejudicar gerações futuras","Consumir sem limites","Produzir mais lixo","Desmatar áreas verdes"], correta:0, explicacao:"Sustentabilidade é o desenvolvimento que satisfaz as necessidades do presente sem comprometer as gerações futuras — Art. 225 CF/1988." }
 ];
 
 const LETRAS = ['A','B','C','D'];
-const CIRCUMFERENCE = 2 * Math.PI * 22;
+const CIRCUM = 2 * Math.PI * 27; // ≈ 169.6
 
-// ── Estado ──
-let questaoAtual = 0, pontos = 0, respostas = [];
-let timerInterval = null, segundos = 10, respondeu = false;
-let jogadorNome = '', jogadorTurma = '';
-let tabAtiva = 'quiz';
-let filtroTurma = 'Todos';
+// ══ ESTADO ══
+let qAtual=0, pontos=0, respostas=[];
+let timer=null, seg=10, respondeu=false;
+let nome='', turma='', filtroTurma='Todos';
 
-// ── Folhas ──
-(function gerarFolhas() {
-  const c = document.getElementById('leaves');
-  const emojis = ['🍃','🌿','🍀','🌱','🍂'];
-  for (let i = 0; i < 20; i++) {
-    const l = document.createElement('span');
-    l.classList.add('leaf');
-    l.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    l.style.left = (Math.random() * 100) + '%';
-    l.style.animationDuration = (9 + Math.random() * 13) + 's';
-    l.style.animationDelay  = (Math.random() * 16) + 's';
-    l.style.fontSize = (1 + Math.random() * 1.3) + 'rem';
-    c.appendChild(l);
+// ══ PARTÍCULAS ══
+(function(){
+  const c = document.getElementById('particles');
+  const cores = ['rgba(34,197,94,','rgba(74,222,128,','rgba(250,204,21,'];
+  for(let i=0;i<25;i++){
+    const p = document.createElement('div');
+    p.className='p';
+    const cor = cores[Math.floor(Math.random()*cores.length)];
+    const sz = 3+Math.random()*6;
+    p.style.cssText=`
+      left:${Math.random()*100}%;
+      width:${sz}px; height:${sz}px;
+      background:${cor}${0.3+Math.random()*0.4});
+      animation-duration:${8+Math.random()*14}s;
+      animation-delay:${Math.random()*12}s;
+    `;
+    c.appendChild(p);
   }
 })();
 
-// ── Telas ──
-function mostrarTela(id) {
-  document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+// ══ TELAS ══
+function show(id){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
   document.getElementById(id).classList.add('ativa');
 }
 
-// ── Abas ──
-function mudarTab(aba) {
-  tabAtiva = aba;
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('ativa'));
-  document.getElementById('tab-' + aba).classList.add('ativa');
-  if (aba === 'ranking') {
-    mostrarTela('tela-ranking');
-    carregarRanking();
-  } else {
-    mostrarTela('tela-intro');
-  }
+// ══ TABS ══
+function mudarTab(aba){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('ativa'));
+  document.getElementById('tab-'+aba).classList.add('ativa');
+  if(aba==='ranking'){ show('tela-ranking'); carregarRanking(); }
+  else show('tela-intro');
 }
 
-// ── Validação e início ──
-function validarEIniciar() {
-  const nome  = document.getElementById('inp-nome').value.trim();
-  const turma = document.getElementById('inp-turma').value;
-  let ok = true;
-
-  document.getElementById('erro-nome').classList.remove('visivel');
-  document.getElementById('erro-turma').classList.remove('visivel');
-  document.getElementById('inp-nome').classList.remove('erro-input');
-  document.getElementById('inp-turma').classList.remove('erro-input');
-
-  if (!nome) {
-    document.getElementById('erro-nome').classList.add('visivel');
-    document.getElementById('inp-nome').classList.add('erro-input');
-    ok = false;
-  }
-  if (!turma) {
-    document.getElementById('erro-turma').classList.add('visivel');
-    document.getElementById('inp-turma').classList.add('erro-input');
-    ok = false;
-  }
-  if (!ok) return;
-
-  jogadorNome  = nome;
-  jogadorTurma = turma;
+// ══ VALIDAÇÃO ══
+function validarEIniciar(){
+  const n = document.getElementById('inp-nome').value.trim();
+  const t = document.getElementById('inp-turma').value;
+  let ok=true;
+  ['nome','turma'].forEach(k=>{
+    document.getElementById('err-'+k).classList.remove('vis');
+    document.getElementById('inp-'+k).classList.remove('err');
+  });
+  if(!n){ document.getElementById('err-nome').classList.add('vis'); document.getElementById('inp-nome').classList.add('err'); ok=false; }
+  if(!t){ document.getElementById('err-turma').classList.add('vis'); document.getElementById('inp-turma').classList.add('err'); ok=false; }
+  if(!ok) return;
+  nome=n; turma=t;
   iniciarQuiz();
 }
 
-function iniciarQuiz() {
-  questaoAtual = 0; pontos = 0; respostas = [];
-  mostrarTela('tela-questao');
+function iniciarQuiz(){
+  qAtual=0; pontos=0; respostas=[];
+  document.getElementById('pts-live').textContent='0';
+  show('tela-questao');
   carregarQuestao();
 }
 
-// ── Questão ──
-function carregarQuestao() {
-  respondeu = false;
-  const q = PERGUNTAS[questaoAtual];
-  const pct = (questaoAtual / PERGUNTAS.length) * 100;
-  document.getElementById('progresso-fill').style.width = pct + '%';
-  document.getElementById('progresso-texto').textContent = `Questão ${questaoAtual + 1} de ${PERGUNTAS.length}`;
-  document.getElementById('numero-questao').textContent = `Art. ${questaoAtual + 1}º`;
-  document.getElementById('pergunta-texto').textContent = q.pergunta;
+// ══ QUESTÃO ══
+function carregarQuestao(){
+  respondeu=false;
+  const q = PERGUNTAS[qAtual];
+  const pct = (qAtual/PERGUNTAS.length)*100;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=`Questão ${qAtual+1} de ${PERGUNTAS.length}`;
+  document.getElementById('art-label').textContent=`Art. ${qAtual+1}º`;
+  document.getElementById('questao-art').textContent=`Questão ${String(qAtual+1).padStart(2,'0')}`;
+  document.getElementById('pergunta-txt').textContent=q.pergunta;
 
-  const altContainer = document.getElementById('alternativas');
-  altContainer.innerHTML = '';
-  q.alternativas.forEach((alt, i) => {
-    const btn = document.createElement('button');
-    btn.classList.add('alternativa');
-    btn.innerHTML = `<span class="letra">${LETRAS[i]}</span><span>${alt}</span>`;
-    btn.onclick = () => responder(i);
-    altContainer.appendChild(btn);
+  const alts = document.getElementById('alts');
+  alts.innerHTML='';
+  q.alternativas.forEach((alt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='alt';
+    btn.innerHTML=`<span class="alt-letra">${LETRAS[i]}</span><span>${alt}</span>`;
+    btn.onclick=()=>responder(i);
+    alts.appendChild(btn);
   });
 
-  const fb = document.getElementById('feedback');
-  fb.className = 'feedback'; fb.innerHTML = '';
-  document.getElementById('btn-proximo').style.display = 'none';
-  iniciarCronometro();
+  const fb=document.getElementById('feedback');
+  fb.className='feedback'; fb.innerHTML='';
+  document.getElementById('btn-prox').style.display='none';
+  iniciarTimer();
 }
 
-function iniciarCronometro() {
-  clearInterval(timerInterval);
-  segundos = 10;
-  atualizarCrono(10);
-  timerInterval = setInterval(() => {
-    segundos--;
-    atualizarCrono(segundos);
-    if (segundos <= 0) { clearInterval(timerInterval); if (!respondeu) tempoEsgotado(); }
-  }, 1000);
+function iniciarTimer(){
+  clearInterval(timer); seg=10; atualizarTimer(10);
+  timer=setInterval(()=>{
+    seg--; atualizarTimer(seg);
+    if(seg<=0){ clearInterval(timer); if(!respondeu) tempoEsgotado(); }
+  },1000);
 }
 
-function atualizarCrono(s) {
-  const arco = document.getElementById('crono-arco');
-  const num  = document.getElementById('crono-num');
-  arco.style.strokeDashoffset = CIRCUMFERENCE * (1 - s / 10);
-  num.textContent = s;
-  arco.classList.toggle('urgente', s <= 3);
-  num.classList.toggle('urgente', s <= 3);
+function atualizarTimer(s){
+  const arc=document.getElementById('timer-arc');
+  const num=document.getElementById('timer-num');
+  arc.style.strokeDashoffset = CIRCUM*(1-s/10);
+  num.textContent=s;
+  arc.classList.toggle('hot',s<=3);
+  num.classList.toggle('hot',s<=3);
 }
 
-function responder(indice) {
-  if (respondeu) return;
-  respondeu = true;
-  clearInterval(timerInterval);
-  const q = PERGUNTAS[questaoAtual];
-  const alts = document.querySelectorAll('.alternativa');
-  const acertou = indice === q.correta;
-  if (acertou) pontos++;
-  respostas.push({ acertou, escolhida: indice, correta: q.correta });
-  alts.forEach((btn, i) => {
-    btn.classList.add('bloqueada');
-    if (i === q.correta) btn.classList.add('correta');
-    else if (i === indice && !acertou) btn.classList.add('errada');
+function responder(idx){
+  if(respondeu) return;
+  respondeu=true; clearInterval(timer);
+  const q=PERGUNTAS[qAtual];
+  const alts=document.querySelectorAll('.alt');
+  const acertou=idx===q.correta;
+  if(acertou) pontos++;
+  respostas.push({acertou,escolhida:idx,correta:q.correta});
+  document.getElementById('pts-live').textContent=pontos;
+
+  alts.forEach((b,i)=>{
+    b.classList.add('bloq');
+    if(i===q.correta) b.classList.add('ok');
+    else if(i===idx&&!acertou) b.classList.add('err');
   });
-  const fb = document.getElementById('feedback');
-  if (acertou) {
-    fb.className = 'feedback correta';
-    fb.innerHTML = `<strong>✅ Correto!</strong> ${q.explicacao}`;
+
+  const fb=document.getElementById('feedback');
+  if(acertou){
+    fb.className='feedback ok';
+    fb.innerHTML=`<strong>✅ Correto!</strong><p>${q.explicacao}</p>`;
   } else {
-    fb.className = 'feedback errada';
-    fb.innerHTML = `<strong>❌ Incorreto.</strong> A resposta certa é <strong>${LETRAS[q.correta]}) ${q.alternativas[q.correta]}</strong>. ${q.explicacao}`;
+    fb.className='feedback err';
+    fb.innerHTML=`<strong>❌ Incorreto.</strong> A resposta correta é <strong>${LETRAS[q.correta]}) ${q.alternativas[q.correta]}</strong>.<p>${q.explicacao}</p>`;
   }
-  const btn = document.getElementById('btn-proximo');
-  btn.style.display = 'inline-flex';
-  btn.textContent = questaoAtual < PERGUNTAS.length - 1 ? 'Próxima →' : 'Ver Resultado →';
+
+  const bp=document.getElementById('btn-prox');
+  bp.style.display='inline-flex';
+  bp.textContent=qAtual<PERGUNTAS.length-1?'Próxima →':'Ver Resultado →';
 }
 
-function tempoEsgotado() {
-  respondeu = true;
-  clearInterval(timerInterval);
-  const q = PERGUNTAS[questaoAtual];
-  const alts = document.querySelectorAll('.alternativa');
-  respostas.push({ acertou: false, escolhida: -1, correta: q.correta });
-  alts.forEach((btn, i) => {
-    btn.classList.add('bloqueada');
-    if (i === q.correta) btn.classList.add('correta');
+function tempoEsgotado(){
+  respondeu=true; clearInterval(timer);
+  const q=PERGUNTAS[qAtual];
+  respostas.push({acertou:false,escolhida:-1,correta:q.correta});
+  document.querySelectorAll('.alt').forEach((b,i)=>{
+    b.classList.add('bloq');
+    if(i===q.correta) b.classList.add('ok');
   });
-  const fb = document.getElementById('feedback');
-  fb.className = 'feedback tempo';
-  fb.innerHTML = `<strong>⏰ Tempo esgotado!</strong> A resposta correta era <strong>${LETRAS[q.correta]}) ${q.alternativas[q.correta]}</strong>. ${q.explicacao}`;
-  const btn = document.getElementById('btn-proximo');
-  btn.style.display = 'inline-flex';
-  btn.textContent = questaoAtual < PERGUNTAS.length - 1 ? 'Próxima →' : 'Ver Resultado →';
+  const fb=document.getElementById('feedback');
+  fb.className='feedback tempo';
+  fb.innerHTML=`<strong>⏰ Tempo esgotado!</strong> A resposta correta era <strong>${LETRAS[q.correta]}) ${q.alternativas[q.correta]}</strong>.<p>${q.explicacao}</p>`;
+  const bp=document.getElementById('btn-prox');
+  bp.style.display='inline-flex';
+  bp.textContent=qAtual<PERGUNTAS.length-1?'Próxima →':'Ver Resultado →';
 }
 
-function proximaQuestao() {
-  questaoAtual++;
-  if (questaoAtual < PERGUNTAS.length) carregarQuestao();
+function proximaQuestao(){
+  qAtual++;
+  if(qAtual<PERGUNTAS.length) carregarQuestao();
   else mostrarResultado();
 }
 
-// ── Resultado ──
-function mostrarResultado() {
-  mostrarTela('tela-resultado');
+// ══ RESULTADO ══
+function mostrarResultado(){
+  show('tela-resultado');
+  let titulo,icone,sub;
+  if(pontos<=3)      { titulo="Aprendiz Ambiental";        icone="🌱"; sub="Continue aprendendo sobre o meio ambiente!"; }
+  else if(pontos<=6) { titulo="Protetor da Natureza";      icone="🌿"; sub="Bom resultado! Você está no caminho certo."; }
+  else if(pontos<=9) { titulo="Guardião do Meio Ambiente"; icone="🌳"; sub="Excelente! Você conhece bem o tema."; }
+  else               { titulo="Herói do Planeta";          icone="🏆"; sub="Perfeito! Conhecimento ambiental nota 10!"; }
 
-  let titulo, icone;
-  if      (pontos <= 3)  { titulo = "Aprendiz Ambiental";       icone = "🌱"; }
-  else if (pontos <= 7)  { titulo = "Protetor da Natureza";     icone = "🌿"; }
-  else if (pontos <= 9)  { titulo = "Guardião do Meio Ambiente"; icone = "🌳"; }
-  else                   { titulo = "Herói do Planeta";          icone = "🏆"; }
+  document.getElementById('res-icone').textContent=icone;
+  document.getElementById('res-titulo').textContent=titulo;
+  document.getElementById('res-sub').textContent=sub;
+  document.getElementById('res-pts').textContent=pontos;
+  document.getElementById('res-den').textContent=`de ${PERGUNTAS.length} pontos`;
+  document.getElementById('res-nome').textContent=`${nome} · ${turma}`;
 
-  document.getElementById('resultado-icone').textContent = icone;
-  document.getElementById('resultado-titulo').textContent = titulo;
-  document.getElementById('resultado-badge').textContent  = `${pontos} / ${PERGUNTAS.length}`;
-  document.getElementById('resultado-pontos').textContent = pontos;
-  document.getElementById('resultado-nome-turma').textContent = `${jogadorNome} · ${jogadorTurma}`;
-
-  // Gabarito
-  const lista = document.getElementById('gabarito-lista');
-  lista.innerHTML = '';
-  PERGUNTAS.forEach((q, i) => {
-    const r = respostas[i];
-    const item = document.createElement('div');
-    item.classList.add('gabarito-item');
-    const respEscolhida = r.escolhida >= 0
-      ? `${LETRAS[r.escolhida]}) ${q.alternativas[r.escolhida]}`
-      : '— Não respondida';
-    const respCorreta = `${LETRAS[q.correta]}) ${q.alternativas[q.correta]}`;
-    item.innerHTML = `
-      <span class="gabarito-icone">${r.acertou ? '✅' : '❌'}</span>
-      <div>
-        <div class="gabarito-pergunta"><strong>Q${i+1}.</strong> ${q.pergunta}</div>
-        <div class="gabarito-resposta ${r.acertou ? '' : 'errada-resp'}">
-          ${r.acertou ? `✓ ${respCorreta}` : `Sua resp.: ${respEscolhida} · Correta: ${respCorreta}`}
-        </div>
-      </div>`;
-    lista.appendChild(item);
+  const gab=document.getElementById('gabarito');
+  gab.innerHTML='';
+  PERGUNTAS.forEach((q,i)=>{
+    const r=respostas[i];
+    const rc=`${LETRAS[q.correta]}) ${q.alternativas[q.correta]}`;
+    const re=r.escolhida>=0?`${LETRAS[r.escolhida]}) ${q.alternativas[r.escolhida]}`:'— Não respondida';
+    const div=document.createElement('div');
+    div.className='gab-item';
+    div.innerHTML=`<span class="gab-icon">${r.acertou?'✅':'❌'}</span><div><div class="gab-q"><strong>Q${i+1}.</strong> ${q.pergunta}</div><div class="gab-a ${r.acertou?'ok':'err'}">${r.acertou?'✓ '+rc:'Sua resp: '+re+' · Correta: '+rc}</div></div>`;
+    gab.appendChild(div);
   });
 
-  // Salvar no Supabase
   salvarResultado();
 }
 
-// ── Salvar no Supabase ──
-async function salvarResultado() {
-  const status = document.getElementById('resultado-status');
-  status.textContent = '⏳ Salvando resultado…';
-
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/quiz_resultados`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON,
-        'Authorization': `Bearer ${SUPABASE_ANON}`,
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        nome:   jogadorNome,
-        turma:  jogadorTurma,
-        pontos: pontos,
-        total:  PERGUNTAS.length
-      })
+// ══ SUPABASE ══
+async function salvarResultado(){
+  const st=document.getElementById('res-status');
+  st.textContent='⏳ Salvando resultado…';
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/quiz_resultados`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON,'Authorization':'Bearer '+SUPABASE_ANON,'Prefer':'return=minimal'},
+      body:JSON.stringify({nome,turma,pontos,total:PERGUNTAS.length})
     });
+    if(r.ok){ st.textContent='✅ Resultado salvo no ranking!'; toast('Salvo com sucesso!','ok'); }
+    else throw new Error(r.status);
+  } catch(e){ console.error(e); st.textContent='⚠️ Não foi possível salvar.'; toast('Erro ao salvar.','err'); }
+}
 
-    if (res.ok) {
-      status.textContent = '✅ Resultado salvo no ranking!';
-      mostrarToast('Resultado salvo com sucesso!', 'sucesso');
-    } else {
-      throw new Error('Erro HTTP ' + res.status);
-    }
-  } catch (e) {
-    console.error(e);
-    status.textContent = '⚠️ Não foi possível salvar. Verifique a conexão.';
-    mostrarToast('Erro ao salvar resultado.', 'falha');
+async function carregarRanking(){
+  document.getElementById('ranking-body').innerHTML='<div class="ranking-loading"><div class="spin">🌿</div><br><br>Carregando…</div>';
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/quiz_resultados?select=*&order=pontos.desc,created_at.asc&limit=100`,
+      {headers:{'apikey':SUPABASE_ANON,'Authorization':'Bearer '+SUPABASE_ANON}});
+    if(!r.ok) throw new Error(r.status);
+    renderRanking(await r.json());
+  } catch(e){
+    document.getElementById('ranking-body').innerHTML='<div class="ranking-vazio"><div class="big">⚠️</div><p>Não foi possível carregar o ranking.<br>Verifique a configuração do Supabase.</p></div>';
   }
 }
 
-// ── Ranking ──
-async function carregarRanking() {
-  const conteudo = document.getElementById('ranking-conteudo');
-  conteudo.innerHTML = '<div class="ranking-loading"><div class="spin">🌿</div><br>Carregando…</div>';
+function renderRanking(dados){
+  const body=document.getElementById('ranking-body');
+  const filtEl=document.getElementById('filtros');
 
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/quiz_resultados?select=*&order=pontos.desc,created_at.asc&limit=100`,
-      {
-        headers: {
-          'apikey': SUPABASE_ANON,
-          'Authorization': `Bearer ${SUPABASE_ANON}`
-        }
-      }
-    );
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const dados = await res.json();
-    renderizarRanking(dados);
-  } catch (e) {
-    console.error(e);
-    conteudo.innerHTML = `<div class="ranking-vazio"><div class="icone">⚠️</div><p>Não foi possível carregar o ranking.<br>Verifique a configuração do Supabase.</p></div>`;
-  }
-}
-
-function renderizarRanking(dados) {
-  const conteudo = document.getElementById('ranking-conteudo');
-  const filtroEl = document.getElementById('filtro-turmas');
-
-  if (!dados || dados.length === 0) {
-    filtroEl.innerHTML = '';
-    conteudo.innerHTML = `<div class="ranking-vazio"><div class="icone">🌱</div><p>Nenhum resultado ainda.<br>Seja o primeiro a completar o quiz!</p></div>`;
+  if(!dados||dados.length===0){
+    filtEl.innerHTML='';
+    body.innerHTML='<div class="ranking-vazio"><div class="big">🌱</div><p>Nenhum resultado ainda.<br>Seja o primeiro a completar o quiz!</p></div>';
     return;
   }
 
-  // Montar filtros de turma
-  const turmas = ['Todos', ...new Set(dados.map(d => d.turma).filter(Boolean)).values()].sort();
-  filtroEl.innerHTML = '';
-  turmas.forEach(t => {
-    const btn = document.createElement('button');
-    btn.className = 'filtro-btn' + (t === filtroTurma ? ' ativo' : '');
-    btn.textContent = t;
-    btn.onclick = () => { filtroTurma = t; renderizarRanking(dados); };
-    filtroEl.appendChild(btn);
+  const turmas=['Todos',...[...new Set(dados.map(d=>d.turma).filter(Boolean))].sort()];
+  filtEl.innerHTML='';
+  turmas.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='filtro-btn'+(t===filtroTurma?' on':'');
+    b.textContent=t;
+    b.onclick=()=>{ filtroTurma=t; renderRanking(dados); };
+    filtEl.appendChild(b);
   });
 
-  const filtrados = filtroTurma === 'Todos'
-    ? dados
-    : dados.filter(d => d.turma === filtroTurma);
-
-  if (filtrados.length === 0) {
-    conteudo.innerHTML = `<div class="ranking-vazio"><div class="icone">🔍</div><p>Nenhum resultado para essa turma ainda.</p></div>`;
+  const lista=filtroTurma==='Todos'?dados:dados.filter(d=>d.turma===filtroTurma);
+  if(!lista.length){
+    body.innerHTML='<div class="ranking-vazio"><div class="big">🔍</div><p>Nenhum resultado para essa turma ainda.</p></div>';
     return;
   }
 
-  const tabela = document.createElement('table');
-  tabela.className = 'ranking-tabela';
-  tabela.innerHTML = `
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Nome</th>
-        <th>Turma</th>
-        <th>Pontos</th>
-        <th>Data</th>
-      </tr>
-    </thead>
-    <tbody id="ranking-tbody"></tbody>`;
-  conteudo.innerHTML = '';
-  conteudo.appendChild(tabela);
-
-  const tbody = document.getElementById('ranking-tbody');
-  filtrados.forEach((row, idx) => {
-    const pos = idx + 1;
-    let posClass = '';
-    if      (pos === 1) posClass = 'ouro';
-    else if (pos === 2) posClass = 'prata';
-    else if (pos === 3) posClass = 'bronze';
-
-    const data = row.created_at
-      ? new Date(row.created_at).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })
-      : '—';
-
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><span class="pos-badge ${posClass}">${pos}</span></td>
-      <td class="nome-cell">${row.nome || '—'}</td>
-      <td><span class="turma-pill">${row.turma || '—'}</span></td>
-      <td class="pontos-cell">${row.pontos} <span>/ ${row.total || 10}</span></td>
-      <td class="data-cell">${data}</td>`;
-    tbody.appendChild(tr);
+  const ul=document.createElement('div');
+  ul.className='ranking-lista';
+  lista.forEach((row,i)=>{
+    const pos=i+1;
+    let cls='rank-card';
+    if(pos===1) cls+=' top1';
+    else if(pos===2) cls+=' top2';
+    else if(pos===3) cls+=' top3';
+    const card=document.createElement('div');
+    card.className=cls;
+    card.innerHTML=`
+      <div class="rank-pos">${pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':pos}</div>
+      <div class="rank-info">
+        <div class="rank-nome">${row.nome||'—'}</div>
+        <span class="rank-turma">${row.turma||'—'}</span>
+      </div>
+      <div class="rank-score">
+        <div class="rank-pts">${row.pontos}</div>
+        <div class="rank-pts-den">de ${row.total||10}</div>
+      </div>`;
+    ul.appendChild(card);
   });
+  body.innerHTML='';
+  body.appendChild(ul);
 }
 
-// ── Navegação ──
-function reiniciarQuiz() {
-  mostrarTela('tela-intro');
-  tabAtiva = 'quiz';
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('ativa'));
+// ══ UTILS ══
+function reiniciarQuiz(){
+  show('tela-intro');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('ativa'));
   document.getElementById('tab-quiz').classList.add('ativa');
 }
+function verRanking(){ mudarTab('ranking'); }
 
-function verRanking() {
-  mudarTab('ranking');
-}
-
-// ── Toast ──
-function mostrarToast(msg, tipo = '') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast ' + tipo;
-  requestAnimationFrame(() => {
-    t.classList.add('visivel');
-    setTimeout(() => t.classList.remove('visivel'), 3200);
+function toast(msg,tipo=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+tipo;
+  requestAnimationFrame(()=>{
+    t.classList.add('vis');
+    setTimeout(()=>t.classList.remove('vis'),3000);
   });
 }
 </script>
